@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TikTok Animal Racing LIVE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101322;color:white;font-family:Arial,sans-serif;padding:15px}
+h1{text-align:center;color:#ffdf4d;font-size:25px}
+.sub{text-align:center;color:#bbb}
+.race{max-width:750px;margin:20px auto}
+.lane{display:flex;align-items:center;gap:9px;background:#22283b;border-radius:12px;margin:9px 0;padding:10px}
+.animal{font-size:32px;width:42px}
+.track{flex:1;min-width:0}
+.name{font-weight:bold;font-size:13px}
+.bar{height:9px;background:#454b5c;border-radius:20px;margin-top:7px;overflow:hidden}
+.progress{height:100%;width:5%;background:#ffcf36;border-radius:20px;transition:width .5s}
+.gifter{width:112px;text-align:center;background:#151a29;padding:8px 4px;border-radius:9px;font-size:12px;overflow-wrap:anywhere}
+.gift{font-size:19px}
+.username{color:#61e7ff;font-weight:bold;margin-top:4px}
+button{background:#ff315e;color:white;border:0;padding:11px;border-radius:9px;font-weight:bold;margin:4px;cursor:pointer}
+.controls{text-align:center;max-width:750px;margin:auto}
+input{padding:12px;border-radius:8px;border:0;width:190px}
+#status{text-align:center;color:#70efae;margin:12px}
+</style>
+</head>
+<body>
+<h1>🏆 ANIMAL RACING LIVE 🏆</h1>
+<p class="sub">Send gifts • Support your animal • Win the race!</p>
+
+<div class="race" id="race"></div>
+
+<div class="controls">
+<h3>🎁 Test Gift System</h3>
+<input id="username" placeholder="Gifter username">
+<br>
+<div id="buttons"></div>
+<button onclick="resetRace()">Reset Race</button>
+<p id="status">Waiting for gifts...</p>
+</div>
+
+<script>
+const animals=[
+ ["🇵🇰","Pakistan Rose","🌹"],
+ ["🇸🇦","Saudi Finger Heart","🫰"],
+ ["🇱🇰","Sri Lanka Love You","🥰"],
+ ["🇧🇩","Bangladesh TikTok","🎵"],
+ ["🇳🇵","Nepal Heart Me","💗"],
+ ["🇦🇪","UAE Doughnut","🍩"],
+ ["🇦🇫","Afghanistan Friendship","🧸"],
+ ["🏁","LIVE FEST 26","🎧"]
+];
+
+let scores=animals.map(()=>5);
+
+function draw(){
+ document.getElementById("race").innerHTML=animals.map((a,i)=>`
+ <div class="lane">
+  <div class="animal">${a[0]}</div>
+  <div class="track">
+   <div class="name">${a[1]}</div>
+   <div class="bar"><div class="progress" style="width:${scores[i]}%"></div></div>
+  </div>
+  <div class="gifter">
+   <div class="gift">${a[2]}</div>
+   <div>LAST GIFTER</div>
+   <div class="username" id="gifter${i}">Waiting...</div>
+  </div>
+ </div>`).join("");
+
+ document.getElementById("buttons").innerHTML=animals.map((a,i)=>
+ `<button onclick="sendGift(${i})">${a[2]} ${i+1}</button>`
+ ).join("");
+}
+
+function sendGift(i){
+ let user=document.getElementById("username").value.trim();
+ if(!user){alert("Enter gifter username first!");return}
+ scores[i]=Math.min(100,scores[i]+12);
+ document.getElementById("gifter"+i).textContent="@"+user;
+ draw();
+ document.getElementById("status").textContent=
+ "@"+user+" supported "+animals[i][1]+"!";
+ if(scores[i]>=100){
+  document.getElementById("status").textContent=
+  "🏆 "+animals[i][1]+" WINS!";
+ }
+}
+
+function resetRace(){
+ scores=animals.map(()=>5);
+ draw();
+ document.getElementById("status").textContent="Race restarted!";
+}
+draw();
+</script>
+</body>
+</html>
